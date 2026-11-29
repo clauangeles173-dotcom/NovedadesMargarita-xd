@@ -101,14 +101,14 @@ public class NovedadesMargarita {
          
           System.out.println("\nPEDIDO: PRUEBA DEL BORRADOR");
           
-          Pedido pedido = new Pedido(cliente.getCodigoCliente());
-          
+          ArrayList<Inventario> inventarios = new ArrayList<>();
+              inventarios.add(inventario);
+
+          Pedido pedido = new Pedido(cliente);
           System.out.println("Pedido: " + pedido.getCodigoPedido());
           System.out.println("Cliente: " + pedido.getCodigoCliente());
           System.out.println("Estado inicial: " + pedido.getEstado());
           
-          System.out.println("Cancelar: " + pedido.cancelar());
-           System.out.println("Cancelar otra vez: " + pedido.cancelar());
            System.out.println("Estado final: " + pedido.getEstado());
            
            // 7. Reserva
