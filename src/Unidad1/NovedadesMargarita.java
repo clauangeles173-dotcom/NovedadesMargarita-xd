@@ -117,7 +117,8 @@ public class NovedadesMargarita {
          
            System.out.println("\nRESERVA: PRUEBAS INDEPENDIENTES DE ESTADO");
            
-           Reserva reservaEntrega = new Reserva("PED-DEMO-1");
+           Pedido pedidoDemo1 = new Pedido(cliente);
+              Reserva reservaEntrega = new Reserva(pedidoDemo1);
            
            System.out.println("Estado inicial: " + reservaEntrega.getEstado());
             System.out.println("Activar: " + reservaEntrega.activar());
