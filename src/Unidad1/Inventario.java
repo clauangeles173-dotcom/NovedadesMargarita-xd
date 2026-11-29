@@ -16,20 +16,17 @@ public class Inventario {
 
     
 
-    public Inventario(String codigoProducto, int cantidadInicial) {
-        if (codigoProducto == null || codigoProducto.trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                    "El codigo del producto es obligatorio.");
-        }
-
-        if (cantidadInicial < 0) {
-            throw new IllegalArgumentException(
-                    "La cantidad inicial no puede ser negativa.");
-        }
-
-        this.codigoProducto = codigoProducto.trim();
-        this.cantidadFisica = cantidadInicial;
+    public Inventario(Producto producto, int cantidadInicial) {
+    if (producto == null) {
+        throw new IllegalArgumentException("El producto es obligatorio.");
     }
+    if (cantidadInicial < 0) {
+        throw new IllegalArgumentException(
+                "La cantidad inicial no puede ser negativa.");
+    }
+    this.producto = producto;
+    this.cantidadFisica = cantidadInicial;
+}
 
    
 
