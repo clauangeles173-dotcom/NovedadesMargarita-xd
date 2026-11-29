@@ -8,7 +8,7 @@ package Unidad1;
  *
  * @author fcag2
  */
-public class Entrega extends RegistroPedido {
+public class Entrega {
     
     private final String fechaEntrega;
 
