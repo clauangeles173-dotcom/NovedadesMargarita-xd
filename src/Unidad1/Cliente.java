@@ -12,11 +12,9 @@ public class Cliente{
 
     // ATRIBUTOS
 
-    // Identificador textual del cliente. Se conserva después de crear el cliente.
+
     private final String codigoCliente;    
-    // Secuencia compartida. No identifica por sí mismo a una persona.
     private static int contadorClientes = 0;
-    private final List<Pedido> pedidos = new ArrayList<>();
     private String nombre;
     private String telefono;
     
