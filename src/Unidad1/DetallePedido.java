@@ -35,7 +35,6 @@ public class DetallePedido {
     this.cantidad = cantidad;
     this.precioUnitario = precioUnitario;
    }
-
     
     public String getCodigoProducto() {
     return producto.getCodigoProducto();
