@@ -139,5 +139,45 @@ public class Pedido {
 
         return false;
     }
+    public boolean registrarEntrega(String fecha, ArrayList<Inventario> inventarios) {
+        if (!"RESERVADO".equals(estado)
+                || fecha == null || fecha.trim().isEmpty()
+                || inventarios == null) {
+            return false;
+        }
+
+        for (DetallePedido detalle : detalles) {
+            Inventario encontrado = null;
+            for (Inventario inv : inventarios) {
+                if (inv != null
+                        && inv.getCodigoProducto().equals(detalle.getCodigoProducto())) {
+                    encontrado = inv;
+                    break;
+                }
+            }
+            if (encontrado == null
+                    || encontrado.getCantidadReservada() < detalle.getCantidad()) {
+                return false;
+            }
+        }
+
+
+        for (DetallePedido detalle : detalles) {
+            for (Inventario inv : inventarios) {
+                if (inv != null
+                        && inv.getCodigoProducto().equals(detalle.getCodigoProducto())) {
+                    inv.registrarEntrega(detalle.getCantidad());
+                    break;
+                }
+            }
+        }
+
+        if (this.reserva != null) {
+            this.reserva.completarEntrega();
+        }
+        this.entrega = new Entrega(this, fecha);
+        this.estado = "ENTREGADO";
+        return true;
+    }
 }
    
