@@ -34,8 +34,5 @@ public class Entrega {
     public String getFechaEntrega() {
         return fechaEntrega;
     }
-     @Override
-    public String toString() {
-        return "Entrega[" + super.toString() + ", fecha " + fechaEntrega + "]";
-    }
+    
 }
