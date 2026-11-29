@@ -11,43 +11,30 @@ public class DetallePedido {
     private final Producto producto;
     private final int cantidad;
     private final double precioUnitario;
-
-   
-
-    public DetallePedido(String codigoProducto, int cantidad,
-                         double precioUnitario) {
-
-        if (codigoProducto == null || codigoProducto.trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                    "El codigo del producto es obligatorio.");
-        }
-        else{
-                    this.codigoProducto = codigoProducto.trim();
-        }
-
-        if (cantidad <= 0) {
-            throw new IllegalArgumentException(
-                    "La cantidad debe ser mayor que cero.");
-        }
-        else{
-                this.cantidad = cantidad;
-        }
-
-        if (!Double.isFinite(precioUnitario) || precioUnitario < 0) {
-            throw new IllegalArgumentException(
-                    "El precio debe ser finito y no negativo.");
-        }
-        else{
-                this.precioUnitario = precioUnitario;
-        }
-
-        
-        if (!Double.isFinite(cantidad * precioUnitario)) {
-            throw new IllegalArgumentException(
-                    "El subtotal supera el rango permitido.");
-        }
-
+    
+    
+    public DetallePedido(Producto producto, int cantidad, double precioUnitario) {
+    if (producto == null) {
+        throw new IllegalArgumentException(
+                "El producto es obligatorio.");
     }
+    if (cantidad <= 0) {
+        throw new IllegalArgumentException(
+                "La cantidad debe ser mayor que cero.");
+    }
+    if (!Double.isFinite(precioUnitario) || precioUnitario < 0) {
+        throw new IllegalArgumentException(
+                "El precio debe ser finito y no negativo.");
+    }
+    if (!Double.isFinite(cantidad * precioUnitario)) {
+        throw new IllegalArgumentException(
+                "El subtotal supera el rango permitido.");
+    }
+
+    this.producto = producto;
+    this.cantidad = cantidad;
+    this.precioUnitario = precioUnitario;
+   }
 
     
     public String getCodigoProducto() {
