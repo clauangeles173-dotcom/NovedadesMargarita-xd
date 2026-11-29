@@ -41,29 +41,21 @@ public class Pedido {
     public String getCodigoCliente() {
     return cliente.getCodigoCliente();
     }
-
+    
     public boolean agregarDetalle(Producto producto, int cantidad) {
-        if (producto == null) {
-            throw new IllegalArgumentException("El producto es obligatorio.");
-        }
-        return agregarDetalle(producto.getCodigoProducto(), cantidad,
-                              producto.getPrecio());
+    if (!"BORRADOR".equals(estado) || producto == null || cantidad <= 0) {
+        return false;
     }
-
-    public double calcularTotal() {
-        double total = 0;
-        for (DetallePedido d : detalles) {
-            total += d.getSubtotal();
-        }
-        return total;
-    }
-    public boolean cancelar() {
-        if (!"BORRADOR".equals(estado)) {
+    for (DetallePedido detalle : detalles) {
+        if (detalle.getCodigoProducto().equals(producto.getCodigoProducto())) {
             return false;
         }
-
-        this.estado = "CANCELADO";
-        return true;
+    }
+    if (!Double.isFinite(cantidad * producto.getPrecio())) {
+        return false;
+    }
+    detalles.add(new DetallePedido(producto, cantidad, producto.getPrecio()));
+    return true;
     }
 }
    
