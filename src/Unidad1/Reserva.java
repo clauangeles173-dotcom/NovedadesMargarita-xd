@@ -21,7 +21,7 @@ public class Reserva {
     }
     public String getCodigoPedido() {
     return pedido.getCodigoPedido();
-    }
+}
     public String getEstado() {
         return estado;
     }
