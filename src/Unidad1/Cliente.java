@@ -41,16 +41,12 @@ public class Cliente{
     public String getCodigoCliente() {
         return codigoCliente;
     }
-        public String getNombre() {
+    public String getNombre() {
         return nombre;
     }
 
-    public String getDescripcion() {
-        return descripcion;
-    }
-
-    public double getPrecio() {
-        return precio;
+    public String getTelefono() {
+        return telefono;
     }
      
     void agregarPedido(Pedido pedido) {
