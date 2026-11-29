@@ -38,9 +38,9 @@ public class DetallePedido {
 
     
     public String getCodigoProducto() {
-        return codigoProducto;
+    return producto.getCodigoProducto();
     }
-
+    
     public int getCantidad() {
         return cantidad;
     }
