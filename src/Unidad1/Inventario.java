@@ -31,7 +31,7 @@ public class Inventario {
    
 
     public String getCodigoProducto() {
-        return codigoProducto;
+    return producto.getCodigoProducto();
     }
 
     public int getCantidadFisica() {
