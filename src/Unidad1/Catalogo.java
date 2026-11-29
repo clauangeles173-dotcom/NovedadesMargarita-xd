@@ -53,13 +53,13 @@ public class Catalogo {
             this.descripcion = descripcion.trim();
         }
     } 
-    public boolean agregarProducto(Producto producto) {
-        if (producto == null || productos.contains(producto)) {
-            return false;
-        }
-        productos.add(producto);
-        return true;
+public boolean agregarProducto(Producto producto) {
+    if (producto == null
+            || buscarProductos(producto.getCodigoProducto()) != null) {
+        return false;
     }
+    return productos.add(producto);
+}
 
 
 
