@@ -10,6 +10,7 @@ package Unidad1;
  */
 public class Entrega {
     
+    private final Pedido pedido;
     private final String fechaEntrega;
 
    
