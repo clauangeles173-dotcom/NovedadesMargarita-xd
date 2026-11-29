@@ -14,14 +14,17 @@ public class Entrega {
     private final String fechaEntrega;
 
    
-    public Entrega(String codigoPedido, String fechaEntrega) {
-        super(codigoPedido); 
-        if (fechaEntrega == null || fechaEntrega.trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                    "La fecha de entrega es obligatoria.");
-        }
-
-        this.fechaEntrega = fechaEntrega.trim();
+    public Entrega(Pedido pedido, String fecha) {
+    if (pedido == null) {
+        throw new IllegalArgumentException(
+                "El pedido es obligatorio.");
+    }
+    if (fecha == null || fecha.trim().isEmpty()) {
+        throw new IllegalArgumentException(
+                "La fecha de entrega es obligatoria.");
+    }
+    this.pedido = pedido;
+    this.fechaEntrega = fecha.trim();
     }
 
     public String getFechaEntrega() {
