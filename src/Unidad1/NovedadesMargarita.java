@@ -61,7 +61,7 @@ public class NovedadesMargarita {
             
             System.out.println("\nDETALLE DEL PRODUCTO");
             
-            DetallePedido detalle = new DetallePedido( polo.getCodigoProducto(), 3, polo.getPrecio());
+            DetallePedido detalle = new DetallePedido(polo, 3, polo.getPrecio());
             
             System.out.println("Producto: " + detalle.getCodigoProducto());
              System.out.println("Cantidad: " + detalle.getCantidad());
