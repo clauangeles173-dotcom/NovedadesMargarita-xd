@@ -10,7 +10,7 @@ package Unidad1;
  */
 public class Inventario {
 
-    private final String codigoProducto;
+    private final Producto producto;
     private int cantidadFisica;
     private int cantidadReservada = 0;
 
