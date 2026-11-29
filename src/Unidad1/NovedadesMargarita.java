@@ -109,6 +109,8 @@ public class NovedadesMargarita {
           System.out.println("Cliente: " + pedido.getCodigoCliente());
           System.out.println("Estado inicial: " + pedido.getEstado());
           
+          System.out.println("Cancelar: " + pedido.cancelar(inventarios));
+          System.out.println("Cancelar otra vez: " + pedido.cancelar(inventarios));
            System.out.println("Estado final: " + pedido.getEstado());
            
            // 7. Reserva
