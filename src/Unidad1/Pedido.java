@@ -179,5 +179,28 @@ public class Pedido {
         this.estado = "ENTREGADO";
         return true;
     }
+   protected double calcularSubtotal() {
+        double subtotal = 0.0;
+        for (DetallePedido detalle : detalles) {
+            subtotal += detalle.getSubtotal();
+        }
+        return subtotal;
+    }
+
+    public double calcularTotal() {
+        return calcularSubtotal();
+    }
+
+    public String mostrarResumen() {
+        String resumen = codigoPedido
+                + " | Cliente: " + cliente.getCodigoCliente() + " (" + cliente.getNombre() + ")"
+                + " | Estado: " + estado
+                + " | Items: " + detalles.size()
+                + String.format(" | Total: S/ %.2f", calcularTotal());
+        if (entrega != null) {
+            resumen += " | Entregado: " + entrega.getFechaEntrega();
+        }
+        return resumen;
+    }
 }
    
