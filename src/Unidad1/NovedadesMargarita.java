@@ -9,7 +9,7 @@ package Unidad1;
  * @author CLAUDIA
  */
 
-import java.util.ArrayList
+import java.util.ArrayList;
         
 public class NovedadesMargarita {
     public static void main(String[] args) {
