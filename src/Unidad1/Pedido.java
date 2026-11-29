@@ -12,33 +12,15 @@ public class Pedido {
     private Reserva reserva;
     private Entrega entrega;
     
-    public Pedido(String codigoCliente) {
-       
-        if (codigoCliente == null || codigoCliente.trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                    "El codigo del cliente es obligatorio.");
-        }
-
-        
-        contadorPedidos++;
-
-        this.codigoPedido =
-                String.format("PED-%04d", contadorPedidos);
-
-        this.codigoCliente = codigoCliente.trim();
-    }
-
     public Pedido(Cliente cliente) {
-        this(codigoDe(cliente));      // reutiliza el constructor original
-        this.cliente = cliente;
-        cliente.agregarPedido(this);  // el cliente tambien conoce a su pedido
+    if (cliente == null) {
+        throw new IllegalArgumentException(
+                "El cliente es obligatorio.");
     }
-       private static String codigoDe(Cliente cliente) {
-        if (cliente == null) {
-            throw new IllegalArgumentException("El cliente es obligatorio.");
-        }
-        return cliente.getCodigoCliente();
-    }
+    contadorPedidos++;
+    this.codigoPedido = String.format("PED-%04d", contadorPedidos);
+    this.cliente = cliente;
+   }
     public String getCodigoPedido() {
         return codigoPedido;
     }
