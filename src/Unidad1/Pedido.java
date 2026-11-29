@@ -202,5 +202,9 @@ public class Pedido {
         }
         return resumen;
     }
+
+    String getCodigoPedido() {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
 }
    
