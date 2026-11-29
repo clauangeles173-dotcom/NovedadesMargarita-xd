@@ -13,9 +13,6 @@ public class Catalogo {
     //Constructor Catalogo, donde valida el la existencia del parametro nombre y el parametro descripcion
     private final List<Producto> productos = new ArrayList<>();
     
-    public Catalogo(){
-        
-    }
     public Catalogo(String nombre, String descripcion) {
         if (nombre == null || nombre.trim().isEmpty()) {
             throw new IllegalArgumentException(
