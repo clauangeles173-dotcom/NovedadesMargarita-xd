@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class Cliente extends Persona {
+public class Cliente{
 
     // ATRIBUTOS
 
