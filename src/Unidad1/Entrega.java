@@ -26,7 +26,11 @@ public class Entrega {
     this.pedido = pedido;
     this.fechaEntrega = fecha.trim();
     }
-
+    
+    public String getCodigoPedido() {
+    return pedido.getCodigoPedido();
+    }
+    
     public String getFechaEntrega() {
         return fechaEntrega;
     }
