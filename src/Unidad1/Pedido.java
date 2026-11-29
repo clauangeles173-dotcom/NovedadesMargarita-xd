@@ -57,5 +57,40 @@ public class Pedido {
     detalles.add(new DetallePedido(producto, cantidad, producto.getPrecio()));
     return true;
     }
+    public boolean confirmarReserva(ArrayList<Inventario> inventarios) {
+        if (!"BORRADOR".equals(estado) || detalles.isEmpty() || inventarios == null) {
+            return false;
+        }
+
+        for (DetallePedido detalle : detalles) {
+            Inventario encontrado = null;
+            for (Inventario inv : inventarios) {
+                if (inv != null
+                        && inv.getCodigoProducto().equals(detalle.getCodigoProducto())) {
+                    encontrado = inv;
+                    break;
+                }
+            }
+            if (encontrado == null
+                    || encontrado.getCantidadDisponible() < detalle.getCantidad()) {
+                return false;
+            }
+        }
+
+        for (DetallePedido detalle : detalles) {
+            for (Inventario inv : inventarios) {
+                if (inv != null
+                        && inv.getCodigoProducto().equals(detalle.getCodigoProducto())) {
+                    inv.reservarUnidades(detalle.getCantidad());
+                    break;
+                }
+            }
+        }
+
+        this.reserva = new Reserva(this);
+        this.reserva.activar();
+        this.estado = "RESERVADO";
+        return true;
+    }
 }
    
