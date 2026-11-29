@@ -29,14 +29,21 @@ public class Pedido {
         return estado;
     }
 
-    public boolean agregarDetalle(String codigoProducto, int cantidad,
-                                  double precioUnitario) {
-        if (!"BORRADOR".equals(estado)) {
+    public boolean agregarDetalle(Producto producto, int cantidad) {
+    if (!"BORRADOR".equals(estado) || producto == null || cantidad <= 0) {
+        return false;
+    }
+    for (DetallePedido detalle : detalles) {
+        if (detalle.getCodigoProducto().equals(producto.getCodigoProducto())) {
             return false;
         }
-        detalles.add(new DetallePedido(codigoProducto, cantidad, precioUnitario));
-        return true;
     }
+    if (!Double.isFinite(cantidad * producto.getPrecio())) {
+        return false;
+    }
+    detalles.add(new DetallePedido(producto, cantidad, producto.getPrecio()));
+    return true;
+}
     
     public String getCodigoCliente() {
     return cliente.getCodigoCliente();
@@ -204,7 +211,7 @@ public class Pedido {
     }
 
     String getCodigoPedido() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        throw new UnsupportedOperationException("Not supported yet."); 
     }
 }
    
