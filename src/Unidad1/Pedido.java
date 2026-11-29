@@ -24,20 +24,9 @@ public class Pedido {
     this.codigoPedido = String.format("PED-%04d", contadorPedidos);
     this.cliente = cliente;
    }
-    public String getCodigoPedido() {
-        return codigoPedido;
-    }
-
-    public String getCodigoCliente() {
-        return codigoCliente;
-    }
 
     public String getEstado() {
         return estado;
-    }
-
-        public Cliente getCliente() {
-        return cliente;
     }
 
     public boolean agregarDetalle(String codigoProducto, int cantidad,
@@ -48,6 +37,10 @@ public class Pedido {
         detalles.add(new DetallePedido(codigoProducto, cantidad, precioUnitario));
         return true;
     }
+    
+    public String getCodigoCliente() {
+    return cliente.getCodigoCliente();
+    }
 
     public boolean agregarDetalle(Producto producto, int cantidad) {
         if (producto == null) {
@@ -55,9 +48,6 @@ public class Pedido {
         }
         return agregarDetalle(producto.getCodigoProducto(), cantidad,
                               producto.getPrecio());
-    }
-    public List<DetallePedido> getDetalles() {
-        return Collections.unmodifiableList(new ArrayList<>(detalles));
     }
 
     public double calcularTotal() {
