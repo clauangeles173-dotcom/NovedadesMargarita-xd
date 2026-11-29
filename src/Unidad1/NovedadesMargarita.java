@@ -77,7 +77,7 @@ public class NovedadesMargarita {
              
              System.out.println("\nINVENTARIO: PRUEBA INDEPENDIENTE");
              
-             Inventario inventario = new Inventario( polo.getCodigoProducto(), 10);
+             Inventario inventario = new Inventario(polo, 10);
              
              System.out.println("Ingreso de 5: " + inventario.registrarIngreso(5));
              
