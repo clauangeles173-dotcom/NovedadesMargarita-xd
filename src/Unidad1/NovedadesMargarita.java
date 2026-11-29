@@ -47,9 +47,13 @@ public class NovedadesMargarita {
 
            Catalogo catalogo = new Catalogo( "Margarita", "Productos de la tienda");
            
-            System.out.println("Nombre por defecto: " + general.getNombre());
-            
+ 
             catalogo.setDescripcion("Novedades y accesorios");
+            
+            System.out.println("Agregar polo: " + catalogo.agregarProducto(polo));
+            System.out.println("Agregar polo otra vez: " + catalogo.agregarProducto(polo));
+            System.out.println("Buscar: " + catalogo.buscarProductos(polo.getCodigoProducto()).getNombre());
+            System.out.println("Retirar polo: " + catalogo.retirarProducto(polo.getCodigoProducto()));
             
             System.out.println(catalogo.getNombre() + ": " + catalogo.getDescripcion());
             
