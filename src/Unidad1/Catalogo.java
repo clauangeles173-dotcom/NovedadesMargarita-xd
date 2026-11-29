@@ -53,12 +53,32 @@ public class Catalogo {
             this.descripcion = descripcion.trim();
         }
     } 
-public boolean agregarProducto(Producto producto) {
+    public boolean agregarProducto(Producto producto) {
     if (producto == null
             || buscarProductos(producto.getCodigoProducto()) != null) {
         return false;
     }
     return productos.add(producto);
+   }
+    public boolean retirarProducto(String codigo) {
+    Producto encontrado = buscarProductos(codigo);
+    if (encontrado == null) {
+        return false;
+    }
+    return productos.remove(encontrado);
+    }
+
+    public Producto buscarProductos(String codigo) {
+    if (codigo == null || codigo.trim().isEmpty()) {
+        return null;
+    }
+    String buscado = codigo.trim();
+    for (Producto producto : productos) {
+        if (producto.getCodigoProducto().equalsIgnoreCase(buscado)) {
+            return producto;
+        }
+    }
+    return null;
 }
 
 
