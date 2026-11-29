@@ -62,7 +62,5 @@ public class Catalogo {
     }
 
 
-    public List<Producto> getProductos() {
-        return Collections.unmodifiableList(new ArrayList<>(productos));
-    }
+
 }
