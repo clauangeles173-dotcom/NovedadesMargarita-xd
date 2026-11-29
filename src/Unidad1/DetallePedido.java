@@ -8,7 +8,7 @@ package Unidad1;
 public class DetallePedido {
   
 
-    private final String codigoProducto;
+    private final Producto producto;
     private final int cantidad;
     private final double precioUnitario;
 
