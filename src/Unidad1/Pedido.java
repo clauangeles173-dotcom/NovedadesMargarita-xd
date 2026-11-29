@@ -92,5 +92,52 @@ public class Pedido {
         this.estado = "RESERVADO";
         return true;
     }
+    public boolean cancelar(ArrayList<Inventario> inventarios) {
+        if ("BORRADOR".equals(estado)) {
+            this.estado = "CANCELADO";
+            return true;
+        }
+
+        if ("RESERVADO".equals(estado)) {
+            if (inventarios == null) {
+                return false;
+            }
+
+            // 1. Verificación previa de unidades reservadas
+            for (DetallePedido detalle : detalles) {
+                Inventario encontrado = null;
+                for (Inventario inv : inventarios) {
+                    if (inv != null
+                            && inv.getCodigoProducto().equals(detalle.getCodigoProducto())) {
+                        encontrado = inv;
+                        break;
+                    }
+                }
+                if (encontrado == null
+                        || encontrado.getCantidadReservada() < detalle.getCantidad()) {
+                    return false;
+                }
+            }
+
+            // 2. Liberación de unidades en cada inventario
+            for (DetallePedido detalle : detalles) {
+                for (Inventario inv : inventarios) {
+                    if (inv != null
+                            && inv.getCodigoProducto().equals(detalle.getCodigoProducto())) {
+                        inv.liberarUnidades(detalle.getCantidad());
+                        break;
+                    }
+                }
+            }
+
+            if (this.reserva != null) {
+                this.reserva.liberar();
+            }
+            this.estado = "CANCELADO";
+            return true;
+        }
+
+        return false;
+    }
 }
    
