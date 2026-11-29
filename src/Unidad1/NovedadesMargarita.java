@@ -129,7 +129,8 @@ public class NovedadesMargarita {
             
             System.out.println("Estado final: " + reservaEntrega.getEstado());
             
-            Reserva reservaLiberada = new Reserva("PED-DEMO-2");
+            Pedido pedidoDemo2 = new Pedido(cliente);
+              Reserva reservaLiberada = new Reserva(pedidoDemo2);
             
             reservaLiberada.activar();
             
