@@ -8,7 +8,7 @@ package Unidad1;
  *
  * @author fcag2
  */
-public class Reserva extends RegistroPedido {
+public class Reserva {
   
     private String estado = "PENDIENTE";
 
