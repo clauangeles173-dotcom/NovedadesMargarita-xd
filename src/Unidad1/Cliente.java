@@ -21,13 +21,18 @@ public class Cliente{
     // METODOS
 
     // Constructor. Inicializa un cliente válido y genera su código.
-    public Cliente(String nombres, String telefono) {
-        super(nombres, telefono);
+    public Cliente(String nombre, String telefono) {
+        if (nombre == null || nombre.trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre es obligatorio.");
+        }
+        if (telefono == null || telefono.trim().isEmpty()) {
+            throw new IllegalArgumentException("El telefono es obligatorio.");
+        }
+
         contadorClientes++;
-        
-        // Se forma un código siguiendo el formato CLI-XXXX. Por ejemplo, el primer cliente recibirá el codigo CLI-0001.
-        // Si llegase a superar los 9999 clientes, el formato simplemente se expande a CLI-XXXXX.
         this.codigoCliente = String.format("CLI-%04d", contadorClientes);
+        this.nombre = nombre.trim();
+        this.telefono = telefono.trim();
     }
     
     // Getter para codigoCliente. Devuelve el código del cliente sin modificarlo.
