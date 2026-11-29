@@ -99,7 +99,11 @@ public class Producto {
         
         this.precio = precio;
     }
-        public String describir() {
-        return codigoProducto + " | " + nombre + " | S/ " + String.format("%.2f", precio);
+    public String describir() {
+    String texto = codigoProducto + " - " + nombre;
+    if (!descripcion.isEmpty()) {
+        texto += " (" + descripcion + ")";
     }
+    return texto + String.format(" | S/ %.2f", precio);
+   }
 }
