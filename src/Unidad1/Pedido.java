@@ -49,21 +49,7 @@ public class Pedido {
     return cliente.getCodigoCliente();
     }
     
-    public boolean agregarDetalle(Producto producto, int cantidad) {
-    if (!"BORRADOR".equals(estado) || producto == null || cantidad <= 0) {
-        return false;
-    }
-    for (DetallePedido detalle : detalles) {
-        if (detalle.getCodigoProducto().equals(producto.getCodigoProducto())) {
-            return false;
-        }
-    }
-    if (!Double.isFinite(cantidad * producto.getPrecio())) {
-        return false;
-    }
-    detalles.add(new DetallePedido(producto, cantidad, producto.getPrecio()));
-    return true;
-    }
+    
     public boolean confirmarReserva(ArrayList<Inventario> inventarios) {
         if (!"BORRADOR".equals(estado) || detalles.isEmpty() || inventarios == null) {
             return false;
