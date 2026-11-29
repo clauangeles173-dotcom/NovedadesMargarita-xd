@@ -12,10 +12,13 @@ public class Reserva {
     private final Pedido pedido;
     private String estado = "PENDIENTE";
 
-    public Reserva(String codigoPedido) {
-        super(codigoPedido);
-        }
-
+    public Reserva(Pedido pedido) {
+    if (pedido == null) {
+        throw new IllegalArgumentException(
+                "El pedido es obligatorio.");
+    }
+    this.pedido = pedido;
+    }
     public String getEstado() {
         return estado;
     }
