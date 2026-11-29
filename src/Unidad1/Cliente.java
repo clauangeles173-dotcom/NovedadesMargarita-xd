@@ -41,6 +41,17 @@ public class Cliente{
     public String getCodigoCliente() {
         return codigoCliente;
     }
+        public String getNombre() {
+        return nombre;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public double getPrecio() {
+        return precio;
+    }
      
     void agregarPedido(Pedido pedido) {
         if (pedido != null && !pedidos.contains(pedido)) {
