@@ -7,21 +7,10 @@ import java.util.ArrayList;
 
 public class Pedido {
   
-    private final String codigoPedido;
-
-    
-    private static int contadorPedidos = 0;
-
-   
-    private final String codigoCliente;
-
-   
-    private String estado = "BORRADOR";
-
-    
-    private Cliente cliente;
-
-    private final List<DetallePedido> detalles = new ArrayList<>();
+    private final Cliente cliente;
+    private final ArrayList<DetallePedido> detalles = new ArrayList<>();
+    private Reserva reserva;
+    private Entrega entrega;
     
     public Pedido(String codigoCliente) {
        
