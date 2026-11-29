@@ -9,7 +9,7 @@ package Unidad1;
  * @author fcag2
  */
 public class Reserva {
-  
+    private final Pedido pedido;
     private String estado = "PENDIENTE";
 
     public Reserva(String codigoPedido) {
