@@ -49,17 +49,17 @@ public class Cliente{
         return telefono;
     }
      
-    void agregarPedido(Pedido pedido) {
-        if (pedido != null && !pedidos.contains(pedido)) {
-            pedidos.add(pedido);
+    public void setNombre(String nombre) {
+        if (nombre == null || nombre.trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre es obligatorio.");
         }
-    }
-    public List<Pedido> getPedidos() {
-        return Collections.unmodifiableList(new ArrayList<>(pedidos));
-    }
-        @Override
-    public String toString() {
-        return codigoCliente + " - " + super.toString();
+        this.nombre = nombre.trim();
     }
 
+    public void setTelefono(String telefono) {
+        if (telefono == null || telefono.trim().isEmpty()) {
+            throw new IllegalArgumentException("El telefono es obligatorio.");
+        }
+        this.telefono = telefono.trim();
+    }
 }
